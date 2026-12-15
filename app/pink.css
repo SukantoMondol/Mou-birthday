@@ -1,0 +1,110 @@
+/* ===== pink theme + new photo showcases (loaded last) ===== */
+:root {
+  --cream: #fff3f7;
+  --paper: #fffafc;
+  --blush: #ffdbe7;
+  --red: #e0457b;
+  --deep: #a01d54;
+  --gold: #d9a066;
+  --gold-soft: #f4d3ad;
+  --ink: #4a2a38;
+  --muted: #a07888;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -10%, #ffd3e2 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 55%, #ffe3ee 0%, transparent 45%),
+    radial-gradient(ellipse at 0% 85%, #ffe9f1 0%, transparent 45%),
+    var(--cream);
+}
+::selection { background: #ffc4d8; }
+.petals span { background: linear-gradient(140deg, #fff 0%, #ffd0e0 55%, #ff9fc0 100%); opacity: .8; }
+.rule::after { background: var(--cream); }
+
+/* envelope */
+.env { filter: drop-shadow(0 22px 30px rgba(224, 69, 123, .32)); }
+.env-back { background: #b0205a; }
+.env-front { background: linear-gradient(180deg, #f47aa6 0%, #e0457b 100%); }
+.env-flap { background: linear-gradient(180deg, #f88db3, #dc3d76); }
+.is-opening .env-flap { background: #b0205a; }
+.env-glow { background: radial-gradient(closest-side, rgba(255, 170, 200, .7), rgba(255, 219, 231, .4) 55%, transparent 75%); }
+.env-seal { color: #a01d54; }
+
+/* hero */
+.hero-script { text-shadow: 0 6px 24px rgba(224, 69, 123, .22); }
+.arch { box-shadow: 0 0 0 1px var(--gold-soft), 0 0 0 10px var(--paper), 0 0 0 11px #f7a8c4, 0 30px 60px rgba(224, 69, 123, .3); }
+.rays { background: repeating-conic-gradient(from 0deg, rgba(240, 106, 155, .22) 0 4deg, transparent 4deg 12deg); }
+.ring { border-color: rgba(240, 106, 155, .5); }
+.hero-balloons span::before, .balloon::before { background: rgba(160, 29, 84, .4); }
+
+.btn { box-shadow: 0 10px 24px rgba(224, 69, 123, .35); background: linear-gradient(135deg, #f06a9b, #d93c75); }
+.btn.ghost { background: transparent; }
+.btn.gold { background: linear-gradient(135deg, #ffe1ec, #f7a8c4); color: #8a1846; box-shadow: 0 10px 30px rgba(247, 168, 196, .45); }
+
+/* cake */
+.tier-top { background: linear-gradient(180deg, #fff0f5, #ffd0e0); --icing: #e0457b; }
+.tier-bottom { background: linear-gradient(180deg, #f47aa6, #b0205a); --icing: #fff4f8; }
+.candle { background: repeating-linear-gradient(135deg, #fff 0 5px, #f7a8c4 5px 10px); }
+
+/* cards */
+.flip-front { background: linear-gradient(160deg, #f47aa6, #b0205a); box-shadow: 0 14px 26px rgba(224, 69, 123, .3); }
+.flip-front::before { border-color: rgba(255, 225, 236, .7); }
+.flip-num, .flip-tap { color: #ffe1ec; }
+.flip-back, .wish-text { border-color: #f7a8c4; }
+.letter { box-shadow: 0 0 0 1px #f7a8c4, 0 26px 46px rgba(224, 69, 123, .16); background: repeating-linear-gradient(transparent 0 37px, rgba(240, 106, 155, .2) 37px 38px) 0 62px, var(--paper); }
+.letter-stamp { border-color: #f06a9b; }
+.lightbox { background: rgba(58, 8, 32, .94); }
+.story { background: #22061a; }
+.story-shade { background: linear-gradient(180deg, rgba(34, 6, 26, .55) 0%, transparent 22%, transparent 45%, rgba(34, 6, 26, .93) 100%); }
+.story-eyebrow, .story-dots b { color: #ffd1e0; }
+.story-dots b { background: #ff9fc0; }
+
+/* finale */
+.finale-night { background: radial-gradient(ellipse at 50% 110%, #c4276a 0%, #5a0f36 45%, #1a0412 100%); }
+.finale-night .finale-script { color: #ffd1e0; text-shadow: 0 0 26px rgba(255, 150, 190, .7), 0 0 70px rgba(240, 106, 155, .5); }
+.finale-small, .link { color: #ffc4d8; }
+.finale-name { text-shadow: 0 0 34px rgba(255, 170, 205, .6); }
+@keyframes glow { 50% { text-shadow: 0 0 60px rgba(255, 170, 205, 1); } }
+.finale-hearts { color: #ff7fae; }
+.stars i { color: #ffe1ec; }
+
+/* ---------- 3D album ---------- */
+.cover { --cw: min(64vw, 330px); position: relative; margin: 0 auto 26px; overflow: hidden; padding: 20px 0 6px; touch-action: pan-y; }
+.cover-stage { position: relative; height: calc(var(--cw) * 4 / 3 + 30px); perspective: 1100px; }
+.cover-card {
+  position: absolute; top: 10px; left: 50%; width: var(--cw); aspect-ratio: 3 / 4; margin-left: calc(var(--cw) / -2);
+  border-radius: 22px; overflow: hidden; background: var(--blush);
+  box-shadow: 0 24px 44px rgba(160, 29, 84, .3);
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s ease, filter .6s ease;
+  backface-visibility: hidden;
+}
+.cover-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.cover-card::after { content: ""; position: absolute; inset: 0; border-radius: 22px; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .85); }
+.cover-card.is-center { box-shadow: 0 0 0 1px #f7a8c4, 0 30px 60px rgba(224, 69, 123, .45); }
+.cover-card.is-center::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.4) 50%, transparent 60%); transform: translateX(-130%); animation: shine 4.5s ease-in-out 1s infinite; }
+.cover-cap { font-family: var(--bn-serif); font-size: clamp(19px, 5vw, 24px); color: var(--deep); min-height: 2.6em; padding: 14px 20px 0; animation: capIn .7s ease both; }
+@keyframes capIn { from { opacity: 0; transform: translateY(12px); } }
+.cover-ctrl { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 6px; font-family: var(--serif); font-size: 20px; color: var(--muted); }
+.cover-ctrl i { color: #f7a8c4; font-style: normal; margin: 0 2px; }
+.cover-ctrl button { width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--red); font-size: 28px; line-height: 1; box-shadow: 0 8px 18px rgba(224, 69, 123, .22); transition: transform .2s ease; }
+.cover-ctrl button:active { transform: scale(.9); }
+
+.film { margin: 64px 0 96px; }
+.film-row img { box-shadow: 0 10px 20px rgba(224, 69, 123, .22); }
+
+/* ---------- heart made of photos ---------- */
+.heart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; width: min(100%, 560px); margin: 10px auto 0; filter: drop-shadow(0 20px 30px rgba(224, 69, 123, .28)); }
+.heart.is-in { animation: heartbeat 1.8s ease-in-out 2.6s infinite; }
+.heart-tile { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--blush); opacity: 0; transform: scale(0) rotate(-20deg); box-shadow: inset 0 0 0 2px #fff; }
+.heart.is-in .heart-tile { animation: tileIn .7s cubic-bezier(.2, 1.5, .4, 1) forwards; animation-delay: calc(var(--i) * 70ms); }
+.heart-tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform .5s ease; }
+.heart-tile:hover img { transform: scale(1.2); }
+@keyframes tileIn { to { opacity: 1; transform: none; } }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.045); } 24% { transform: scale(1); } 36% { transform: scale(1.03); } 48% { transform: scale(1); } }
+.heart-note { font-family: var(--bn-serif); font-size: clamp(19px, 5vw, 24px); color: var(--red); margin-top: 34px; }
+.wall { margin-top: 104px; }
+.polaroid { box-shadow: 0 10px 24px rgba(224, 69, 123, .2), 0 1px 2px rgba(160, 29, 84, .12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-tile { opacity: 1 !important; transform: none !important; }
+}
